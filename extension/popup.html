@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StepVault</title>
+<style>
+  :root{--bg:#F8F8F6;--paper:#FFF;--ink:#111315;--muted:#646A73;--line:#E5E5E0;--good:#0F766E;--good-bg:#F0FDF9;--bad:#DC2626}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:336px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-size:13px;line-height:1.45}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;letter-spacing:-.02em}
+  .brand img{width:22px;height:22px;border-radius:5px}
+  .pill{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+  .pill.pro{color:var(--good);background:var(--good-bg);border-color:rgba(15,118,110,.25)}
+  .body{padding:14px 15px;display:grid;gap:12px}
+  .btn{width:100%;height:40px;border-radius:9px;border:none;font:600 13.5px inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s}
+  .btn:hover{opacity:.92}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.stop{background:var(--bad);color:#fff}
+  .btn.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line);height:34px;font-size:12.5px}
+  .err{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;border-radius:8px;padding:8px 10px;font-size:12px;display:none}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .list{display:grid;gap:6px;max-height:190px;overflow-y:auto}
+  .item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;background:var(--paper);border:1px solid var(--line);border-radius:9px;cursor:pointer;text-align:left;width:100%}
+  .item:hover{border-color:#BDBDB6}
+  .item strong{display:block;font-size:12.8px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+  .item span{font-size:11.5px;color:var(--muted)}
+  .empty{padding:16px 10px;text-align:center;color:var(--muted);font-size:12px;background:var(--paper);border:1px dashed var(--line);border-radius:9px}
+  .foot{padding:10px 15px 13px;border-top:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted)}
+  .link-btn{background:none;border:none;color:var(--ink);font:600 11.5px inherit;cursor:pointer;text-decoration:underline}
+  .privacy-note{font-size:11px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand">
+      <img src="icons/icon32.png" alt="">
+      <span>StepVault</span>
+    </div>
+    <span class="pill" id="planPill">Free · 3/3 left</span>
+  </div>
+
+  <div class="body">
+    <div class="err" id="errBox"></div>
+    <button type="button" class="btn primary" id="btnRecord">Start Recording Guide</button>
+    <div class="privacy-note">100% local in your browser · Zero cloud uploads</div>
+
+    <div class="sec-head">
+      <span>Recent Local Guides</span>
+      <button type="button" class="link-btn" id="btnOpenVault">Open Vault</button>
+    </div>
+    <div class="list" id="guideList"></div>
+  </div>
+
+  <div class="foot">
+    <span id="quotaText">3 free exports/mo</span>
+    <button type="button" class="link-btn" id="btnUpgrade">Upgrade / License</button>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
