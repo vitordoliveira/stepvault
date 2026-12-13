@@ -7,12 +7,17 @@
   const DB_VERSION = 1;
   const STORE_GUIDES = 'guides';
   const FREE_EXPORTS_PER_MONTH = 3;
-  // Replace with your live Lemon Squeezy / Stripe checkout URL before store launch
+  // Replace with your live Gumroad product URLs once created
   const CHECKOUT_URLS = {
-    monthly: 'https://stepvault.lemonsqueezy.com/checkout/buy/monthly-pro',
-    annual: 'https://stepvault.lemonsqueezy.com/checkout/buy/annual-pro',
-    lifetime: 'https://stepvault.lemonsqueezy.com/checkout/buy/lifetime-pro'
+    monthly: 'https://symbionix.gumroad.com/l/stepvault-monthly',
+    annual: 'https://symbionix.gumroad.com/l/stepvault-annual',
+    lifetime: 'https://symbionix.gumroad.com/l/stepvault-lifetime'
   };
+  const GUMROAD_PRODUCT_IDS = [
+    'stepvault-monthly',
+    'stepvault-annual',
+    'stepvault-lifetime'
+  ];
 
   function openDb() {
     return new Promise((resolve, reject) => {
@@ -116,25 +121,31 @@
       return { ok: false, error: 'Please enter a valid license key.' };
     }
     try {
-      const res = await fetch('https://api.lemonsqueezy.com/v1/licenses/validate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-        body: new URLSearchParams({ license_key: key })
-      });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json && json.valid) {
-        const planLabel = json.meta && json.meta.variant_name ? String(json.meta.variant_name) : 'Pro';
-        const lic = {
-          key,
-          valid: true,
-          planLabel,
-          validatedAt: Date.now(),
-          expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000
-        };
-        await chrome.storage.local.set({ sv_license: lic });
-        return { ok: true, planLabel };
+      for (const productPermalink of GUMROAD_PRODUCT_IDS) {
+        const res = await fetch('https://api.gumroad.com/v2/licenses/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+          body: new URLSearchParams({
+            product_permalink: productPermalink,
+            license_key: key,
+            increment_uses_count: 'false'
+          })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json && json.success && !(json.purchase && json.purchase.refunded) && !(json.purchase && json.purchase.chargebacked)) {
+          const planLabel = (json.purchase && json.purchase.product_name) ? String(json.purchase.product_name) : 'StepVault Pro';
+          const lic = {
+            key,
+            valid: true,
+            planLabel,
+            validatedAt: Date.now(),
+            expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000
+          };
+          await chrome.storage.local.set({ sv_license: lic });
+          return { ok: true, planLabel };
+        }
       }
-      return { ok: false, error: (json && json.error) || 'License key could not be validated.' };
+      return { ok: false, error: 'License key could not be verified. Check your Gumroad receipt email.' };
     } catch (_) {
       return { ok: false, error: 'Network error validating license key. Please try again.' };
     }
