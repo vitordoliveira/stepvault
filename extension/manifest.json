@@ -3,7 +3,7 @@
   "name": "StepVault — Private Step-by-Step Guide & SOP Recorder",
   "short_name": "StepVault",
   "version": "1.0.0",
-  "description": "Turn browser clicks into clean PDF, Markdown, and HTML guides — 100% local in your browser. Zero cloud uploads, built-in blur redaction.",
+  "description": "Turn browser clicks into clean PDF, Markdown, and HTML SOP guides locally. Zero cloud uploads, built-in blur redaction.",
   "permissions": [
     "activeTab",
     "tabs",
