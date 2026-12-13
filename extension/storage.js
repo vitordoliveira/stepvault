@@ -14,9 +14,9 @@
     lifetime: 'https://symbionix.gumroad.com/l/stepvault-lifetime'
   };
   const GUMROAD_PRODUCT_IDS = [
-    'stepvault-monthly',
-    'stepvault-annual',
-    'stepvault-lifetime'
+    'HgN70p1fPXHlur1YKgvdwQ==',
+    'vIB44270-ALvyYyQloD_4A==',
+    'x4iRoo1ijMUoJygbsV0x4w=='
   ];
 
   function openDb() {
@@ -121,12 +121,12 @@
       return { ok: false, error: 'Please enter a valid license key.' };
     }
     try {
-      for (const productPermalink of GUMROAD_PRODUCT_IDS) {
+      for (const productId of GUMROAD_PRODUCT_IDS) {
         const res = await fetch('https://api.gumroad.com/v2/licenses/verify', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
           body: new URLSearchParams({
-            product_permalink: productPermalink,
+            product_id: productId,
             license_key: key,
             increment_uses_count: 'false'
           })
